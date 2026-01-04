@@ -1,0 +1,179 @@
+[gd_scene load_steps=26 format=3 uid="uid://c8edgxwfdo31"]
+
+[ext_resource type="Script" uid="uid://c4bfhdyq5qhma" path="res://Actors/Spawner.gd" id="1"]
+[ext_resource type="Texture2D" uid="uid://dwkqe7eyty7k4" path="res://Textures/spawner.png" id="2"]
+[ext_resource type="PackedScene" path="res://Actors/Reusables/SpawnManager.tscn" id="3"]
+[ext_resource type="PackedScene" path="res://Actors/Reusables/SpawnLocation.tscn" id="4"]
+[ext_resource type="PackedScene" uid="uid://ctg6hq1see5sp" path="res://Actors/Reusables/Hurtbox.tscn" id="5"]
+[ext_resource type="Material" uid="uid://dr2j5sf515mwb" path="res://Shaders/NokiaInvertFlash.tres" id="6"]
+[ext_resource type="Script" uid="uid://c5i5iku1jegvx" path="res://Actors/Enemies/EnemySprite.gd" id="7"]
+[ext_resource type="AudioStream" uid="uid://bcl1mbej6gal1" path="res://Audio/SFX/EnemySpawn.wav" id="8"]
+[ext_resource type="AudioStream" uid="uid://d3kn4st535ri2" path="res://Audio/SFX/DamageB.wav" id="9"]
+[ext_resource type="PackedScene" uid="uid://xq42qktpj0lm" path="res://Actors/Reusables/SpawnEffect.tscn" id="10"]
+[ext_resource type="PackedScene" path="res://Actors/Reusables/LootTable.tscn" id="11"]
+[ext_resource type="PackedScene" uid="uid://c6gxhy3jnhexp" path="res://Actors/Items/Health.tscn" id="12"]
+
+[sub_resource type="RectangleShape2D" id="1"]
+size = Vector2(6, 6)
+
+[sub_resource type="AtlasTexture" id="11"]
+atlas = ExtResource("2")
+region = Rect2(0, 32, 16, 16)
+
+[sub_resource type="AtlasTexture" id="12"]
+atlas = ExtResource("2")
+region = Rect2(16, 32, 16, 16)
+
+[sub_resource type="AtlasTexture" id="13"]
+atlas = ExtResource("2")
+region = Rect2(32, 32, 16, 16)
+
+[sub_resource type="AtlasTexture" id="6"]
+atlas = ExtResource("2")
+region = Rect2(0, 16, 16, 16)
+
+[sub_resource type="AtlasTexture" id="7"]
+atlas = ExtResource("2")
+region = Rect2(16, 16, 16, 16)
+
+[sub_resource type="AtlasTexture" id="8"]
+atlas = ExtResource("2")
+region = Rect2(32, 16, 16, 16)
+
+[sub_resource type="AtlasTexture" id="2"]
+atlas = ExtResource("2")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="3"]
+atlas = ExtResource("2")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="4"]
+atlas = ExtResource("2")
+region = Rect2(32, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="5"]
+atlas = ExtResource("2")
+region = Rect2(48, 0, 16, 16)
+
+[sub_resource type="SpriteFrames" id="9"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("11")
+}, {
+"duration": 1.0,
+"texture": SubResource("12")
+}, {
+"duration": 1.0,
+"texture": SubResource("13")
+}],
+"loop": false,
+"name": &"Death",
+"speed": 14.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("6")
+}, {
+"duration": 1.0,
+"texture": SubResource("7")
+}, {
+"duration": 1.0,
+"texture": SubResource("8")
+}],
+"loop": false,
+"name": &"Generate",
+"speed": 12.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("2")
+}, {
+"duration": 1.0,
+"texture": SubResource("3")
+}, {
+"duration": 1.0,
+"texture": SubResource("4")
+}, {
+"duration": 1.0,
+"texture": SubResource("5")
+}],
+"loop": true,
+"name": &"Idle",
+"speed": 10.0
+}]
+
+[sub_resource type="RectangleShape2D" id="10"]
+size = Vector2(8, 8)
+
+[node name="Spawner" type="StaticBody2D" groups=["Spawner"]]
+z_index = 1
+collision_layer = 6
+collision_mask = 7
+script = ExtResource("1")
+MAX_ENEMIES = 4
+life = 4
+spawn_effect = ExtResource("10")
+
+[node name="LootTable" parent="." instance=ExtResource("11")]
+items = Array[PackedScene]([ExtResource("12")])
+chances = Array[float]([1.0])
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(4, 4)
+shape = SubResource("1")
+
+[node name="SpawnTimer" type="Timer" parent="."]
+wait_time = 2.8
+autostart = true
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+material = ExtResource("6")
+position = Vector2(4, 4)
+sprite_frames = SubResource("9")
+animation = &"Idle"
+script = ExtResource("7")
+blink_time = 0.1
+
+[node name="BlinkTimer" type="Timer" parent="AnimatedSprite2D"]
+one_shot = true
+
+[node name="Hurtbox" parent="." instance=ExtResource("5")]
+visible = false
+position = Vector2(4, 4)
+collision_layer = 128
+
+[node name="CollisionShape2D" parent="Hurtbox" index="0"]
+shape = SubResource("10")
+
+[node name="DamageSound" parent="Hurtbox" index="2"]
+stream = ExtResource("9")
+
+[node name="SpawnManager" parent="." instance=ExtResource("3")]
+position = Vector2(4, 4)
+
+[node name="N" parent="SpawnManager" instance=ExtResource("4")]
+position = Vector2(0, -13)
+
+[node name="E" parent="SpawnManager" instance=ExtResource("4")]
+position = Vector2(13, 0)
+
+[node name="S" parent="SpawnManager" instance=ExtResource("4")]
+position = Vector2(0, 13)
+
+[node name="W" parent="SpawnManager" instance=ExtResource("4")]
+position = Vector2(-13, 0)
+
+[node name="SpawnSound" type="AudioStreamPlayer2D" parent="."]
+position = Vector2(4, 4)
+stream = ExtResource("8")
+volume_db = -6.0
+max_distance = 42.0
+attenuation = 0.116629
+
+[connection signal="timeout" from="SpawnTimer" to="." method="_on_SpawnTimer_timeout"]
+[connection signal="timeout" from="AnimatedSprite2D/BlinkTimer" to="AnimatedSprite2D" method="_on_BlinkTimer_timeout"]
+[connection signal="incoming_damage" from="Hurtbox" to="." method="_on_Hurtbox_incoming_damage"]
+
+[editable path="Hurtbox"]

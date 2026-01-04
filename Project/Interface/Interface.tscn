@@ -1,0 +1,273 @@
+[gd_scene load_steps=27 format=3 uid="uid://i1c8rbxav4s2"]
+
+[ext_resource type="FontFile" path="res://Interface/Fonts/NokiaTiny.tres" id="1"]
+[ext_resource type="Texture2D" uid="uid://cxr07brni6ih5" path="res://Textures/Interface/ScreenBorder-Coins.png" id="2"]
+[ext_resource type="Texture2D" uid="uid://cn66oppm0hjmu" path="res://Textures/Interface/bomb_icon.png" id="3"]
+[ext_resource type="Texture2D" uid="uid://nv0ckqpydfns" path="res://Textures/Interface/stairs_icon.png" id="4"]
+[ext_resource type="Texture2D" uid="uid://beqcb186i6ct3" path="res://Textures/Interface/compass_icon.png" id="5"]
+[ext_resource type="Script" uid="uid://b1koum15riuj" path="res://Interface/BorderUI.gd" id="6"]
+[ext_resource type="PackedScene" uid="uid://bhs8tu44opamr" path="res://Interface/Counter.tscn" id="7"]
+[ext_resource type="Script" uid="uid://both6a6vi2gi1" path="res://Interface/compass.gd" id="8_eba0h"]
+[ext_resource type="Texture2D" uid="uid://bx7opimmqjea2" path="res://Textures/Interface/coin_icon.png" id="9"]
+[ext_resource type="Texture2D" uid="uid://b3fmy3jys3m36" path="res://Textures/Interface/compass1.png" id="9_gweiw"]
+[ext_resource type="Script" uid="uid://caseyw2tkgm5e" path="res://Interface/Interface.gd" id="10"]
+[ext_resource type="Texture2D" uid="uid://crlxxdf584bsr" path="res://Textures/Interface/compass2.png" id="10_8ua86"]
+[ext_resource type="FontFile" path="res://Interface/Fonts/NokiaSmall.tres" id="11"]
+[ext_resource type="LabelSettings" uid="uid://c25jvjmn8fjbs" path="res://Interface/Themes/LargeLabel.tres" id="11_eba0h"]
+[ext_resource type="Texture2D" uid="uid://bw8x07ml6vbpe" path="res://Textures/Interface/compass3.png" id="11_o153u"]
+[ext_resource type="Script" uid="uid://brc0ac7i3m3we" path="res://Interface/Menu Option Lists/OptionList.gd" id="12"]
+[ext_resource type="Texture2D" uid="uid://b42jiiylk7qsr" path="res://Textures/Interface/compass4.png" id="12_ll4ok"]
+[ext_resource type="FontFile" uid="uid://bavb36w6wi8ot" path="res://Interface/Fonts/nokia_tiny.ttf" id="14_8ua86"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_7a7m0"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_eba0h"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8ua86"]
+bg_color = Color(0.78039217, 0.9411765, 0.84705883, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.2627451, 0.32156864, 0.23921569, 1)
+expand_margin_left = 1.0
+expand_margin_top = 2.0
+expand_margin_right = 1.0
+expand_margin_bottom = 1.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_o153u"]
+bg_color = Color(0.2627451, 0.32156864, 0.23921569, 1)
+expand_margin_top = 1.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ll4ok"]
+bg_color = Color(0.2627451, 0.32156864, 0.23921569, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.2627451, 0.32156864, 0.23921569, 1)
+expand_margin_left = 1.0
+expand_margin_top = 2.0
+expand_margin_right = 1.0
+expand_margin_bottom = 1.0
+
+[sub_resource type="Theme" id="Theme_gweiw"]
+Button/colors/font_color = Color(0.78039217, 0.9411765, 0.84705883, 1)
+Button/colors/font_focus_color = Color(0.2627451, 0.32156864, 0.23921569, 1)
+Button/colors/font_hover_color = Color(0.2627451, 0.32156864, 0.23921569, 1)
+Button/colors/font_hover_pressed_color = Color(0.2627451, 0.32156864, 0.23921569, 1)
+Button/colors/font_pressed_color = Color(0.2627451, 0.32156864, 0.23921569, 1)
+Button/font_sizes/font_size = 5
+Button/fonts/font = ExtResource("14_8ua86")
+Button/styles/focus = SubResource("StyleBoxFlat_8ua86")
+Button/styles/hover = SubResource("StyleBoxFlat_8ua86")
+Button/styles/normal = SubResource("StyleBoxFlat_o153u")
+Button/styles/pressed = SubResource("StyleBoxFlat_ll4ok")
+
+[sub_resource type="StyleBoxFlat" id="7"]
+bg_color = Color(0.780392, 0.941176, 0.847059, 1)
+
+[sub_resource type="StyleBoxFlat" id="5"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
+border_color = Color(0.262745, 0.321569, 0.239216, 1)
+corner_detail = 1
+
+[node name="Interface" type="CanvasLayer"]
+script = ExtResource("10")
+
+[node name="PanelContainer" type="PanelContainer" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxEmpty_7a7m0")
+
+[node name="BorderUI" type="PanelContainer" parent="PanelContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxEmpty_eba0h")
+script = ExtResource("6")
+
+[node name="HUDOverlay" type="TextureRect" parent="PanelContainer/BorderUI"]
+layout_mode = 2
+texture = ExtResource("2")
+stretch_mode = 5
+
+[node name="MarginContainer" type="MarginContainer" parent="PanelContainer/BorderUI"]
+layout_mode = 2
+theme_override_constants/margin_left = 2
+theme_override_constants/margin_top = 1
+theme_override_constants/margin_right = 2
+
+[node name="TopBar" type="HBoxContainer" parent="PanelContainer/BorderUI/MarginContainer"]
+layout_mode = 2
+size_flags_vertical = 0
+theme_override_constants/separation = 3
+
+[node name="Health" parent="PanelContainer/BorderUI/MarginContainer/TopBar" instance=ExtResource("7")]
+unique_name_in_owner = true
+layout_mode = 2
+digit_count = 1
+
+[node name="Count" parent="PanelContainer/BorderUI/MarginContainer/TopBar/Health" index="1"]
+text = "0"
+
+[node name="Bombs" parent="PanelContainer/BorderUI/MarginContainer/TopBar" instance=ExtResource("7")]
+unique_name_in_owner = true
+layout_mode = 2
+digit_count = 1
+
+[node name="Icon" parent="PanelContainer/BorderUI/MarginContainer/TopBar/Bombs/CenterContainer" index="0"]
+texture = ExtResource("3")
+
+[node name="Count" parent="PanelContainer/BorderUI/MarginContainer/TopBar/Bombs" index="1"]
+text = "0"
+
+[node name="Spacer" type="Control" parent="PanelContainer/BorderUI/MarginContainer/TopBar"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Compass" type="TextureRect" parent="PanelContainer/BorderUI/MarginContainer/TopBar"]
+unique_name_in_owner = true
+layout_mode = 2
+texture = ExtResource("5")
+stretch_mode = 2
+script = ExtResource("8_eba0h")
+direction_textures = Array[Texture]([ExtResource("9_gweiw"), ExtResource("10_8ua86"), ExtResource("11_o153u"), ExtResource("12_ll4ok")])
+
+[node name="StairsDistance" parent="PanelContainer/BorderUI/MarginContainer/TopBar" instance=ExtResource("7")]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="Icon" parent="PanelContainer/BorderUI/MarginContainer/TopBar/StairsDistance/CenterContainer" index="0"]
+texture = ExtResource("4")
+
+[node name="LevelContainer" type="CenterContainer" parent="PanelContainer/BorderUI/MarginContainer"]
+layout_mode = 2
+size_flags_vertical = 0
+
+[node name="Level" parent="PanelContainer/BorderUI/MarginContainer/LevelContainer" instance=ExtResource("7")]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+prepend = "L"
+
+[node name="CenterContainer" parent="PanelContainer/BorderUI/MarginContainer/LevelContainer/Level" index="0"]
+visible = false
+
+[node name="Icon" parent="PanelContainer/BorderUI/MarginContainer/LevelContainer/Level/CenterContainer" index="0"]
+texture = null
+
+[node name="Count" parent="PanelContainer/BorderUI/MarginContainer/LevelContainer/Level" index="1"]
+text = "L00"
+
+[node name="Coins" parent="PanelContainer/BorderUI" instance=ExtResource("7")]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 8
+digit_count = 4
+
+[node name="CenterContainer" parent="PanelContainer/BorderUI/Coins" index="0"]
+size_flags_horizontal = 1
+
+[node name="Icon" parent="PanelContainer/BorderUI/Coins/CenterContainer" index="0"]
+texture = ExtResource("9")
+
+[node name="Count" parent="PanelContainer/BorderUI/Coins" index="1"]
+size_flags_horizontal = 1
+size_flags_vertical = 1
+text = "0000"
+
+[node name="GameOverOverlay" type="MarginContainer" parent="PanelContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+theme = SubResource("Theme_gweiw")
+theme_override_constants/margin_left = 4
+theme_override_constants/margin_top = 2
+theme_override_constants/margin_right = 4
+theme_override_constants/margin_bottom = 3
+
+[node name="TestBackground" type="ColorRect" parent="PanelContainer/GameOverOverlay"]
+visible = false
+layout_mode = 2
+color = Color(0.78039217, 0.9411765, 0.84705883, 1)
+
+[node name="VBoxContainer" type="VBoxContainer" parent="PanelContainer/GameOverOverlay"]
+layout_mode = 2
+theme_override_constants/separation = 2
+
+[node name="Message" type="Label" parent="PanelContainer/GameOverOverlay/VBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.262745, 0.321569, 0.239216, 1)
+theme_override_fonts/font = ExtResource("1")
+theme_override_styles/normal = SubResource("7")
+text = "Game Over"
+label_settings = ExtResource("11_eba0h")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Score" type="Label" parent="PanelContainer/GameOverOverlay/VBoxContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 2
+theme_override_colors/font_color = Color(0.262745, 0.321569, 0.239216, 1)
+theme_override_fonts/font = ExtResource("11")
+theme_override_styles/normal = SubResource("5")
+text = "000"
+label_settings = ExtResource("11_eba0h")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="HBoxContainer" type="HBoxContainer" parent="PanelContainer/GameOverOverlay/VBoxContainer"]
+layout_mode = 2
+alignment = 1
+script = ExtResource("12")
+
+[node name="ResetButton" type="Button" parent="PanelContainer/GameOverOverlay/VBoxContainer/HBoxContainer"]
+unique_name_in_owner = true
+process_mode = 3
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 5
+focus_neighbor_left = NodePath("../QuitButton")
+focus_neighbor_right = NodePath("../QuitButton")
+focus_next = NodePath("../QuitButton")
+focus_previous = NodePath("../QuitButton")
+focus_mode = 0
+shortcut_in_tooltip = false
+text = "Reset"
+
+[node name="QuitButton" type="Button" parent="PanelContainer/GameOverOverlay/VBoxContainer/HBoxContainer"]
+unique_name_in_owner = true
+process_mode = 3
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 5
+focus_neighbor_left = NodePath("../ResetButton")
+focus_neighbor_right = NodePath("../ResetButton")
+focus_next = NodePath("../ResetButton")
+focus_previous = NodePath("../ResetButton")
+focus_mode = 0
+shortcut_in_tooltip = false
+text = "Menu"
+
+[node name="ScoreTimer" type="Timer" parent="PanelContainer/GameOverOverlay"]
+unique_name_in_owner = true
+process_mode = 3
+wait_time = 0.1
+
+[connection signal="game_over" from="PanelContainer/BorderUI" to="." method="_on_BorderUI_game_over"]
+[connection signal="pressed" from="PanelContainer/GameOverOverlay/VBoxContainer/HBoxContainer/ResetButton" to="." method="_on_ResetButton_pressed"]
+[connection signal="pressed" from="PanelContainer/GameOverOverlay/VBoxContainer/HBoxContainer/QuitButton" to="." method="_on_QuitButton_pressed"]
+[connection signal="timeout" from="PanelContainer/GameOverOverlay/ScoreTimer" to="." method="_on_ScoreTimer_timeout"]
+
+[editable path="PanelContainer/BorderUI/MarginContainer/TopBar/Health"]
+[editable path="PanelContainer/BorderUI/MarginContainer/TopBar/Bombs"]
+[editable path="PanelContainer/BorderUI/MarginContainer/TopBar/StairsDistance"]
+[editable path="PanelContainer/BorderUI/MarginContainer/LevelContainer/Level"]
+[editable path="PanelContainer/BorderUI/Coins"]

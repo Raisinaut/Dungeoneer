@@ -1,0 +1,38 @@
+[gd_scene load_steps=7 format=3 uid="uid://xq42qktpj0lm"]
+
+[ext_resource type="Script" uid="uid://da41valg4jrdr" path="res://Actors/Reusables/SpawnEffect.gd" id="1"]
+[ext_resource type="Texture2D" uid="uid://dv4rgk4uk6pq2" path="res://Textures/spawn_effect.png" id="2"]
+
+[sub_resource type="AtlasTexture" id="9"]
+atlas = ExtResource("2")
+region = Rect2(32, 0, 8, 8)
+
+[sub_resource type="AtlasTexture" id="10"]
+atlas = ExtResource("2")
+region = Rect2(40, 0, 8, 8)
+
+[sub_resource type="AtlasTexture" id="11"]
+atlas = ExtResource("2")
+region = Rect2(48, 0, 8, 8)
+
+[sub_resource type="SpriteFrames" id="4"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("9")
+}, {
+"duration": 1.0,
+"texture": SubResource("10")
+}, {
+"duration": 1.0,
+"texture": SubResource("11")
+}],
+"loop": false,
+"name": &"default",
+"speed": 12.0
+}]
+
+[node name="SpawnEffect" type="AnimatedSprite2D"]
+sprite_frames = SubResource("4")
+frame = 2
+script = ExtResource("1")

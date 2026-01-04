@@ -1,0 +1,206 @@
+[gd_scene load_steps=29 format=3 uid="uid://bl1e5738epiwg"]
+
+[ext_resource type="PackedScene" uid="uid://d4bkvtqo8iyfq" path="res://Actors/Reusables/Hitbox.tscn" id="1"]
+[ext_resource type="Script" uid="uid://b3i472vjirjus" path="res://Actors/Enemies/Skull.gd" id="2"]
+[ext_resource type="Texture2D" uid="uid://b5jfaj80ynf17" path="res://Textures/skull.png" id="3"]
+[ext_resource type="PackedScene" uid="uid://ctg6hq1see5sp" path="res://Actors/Reusables/Hurtbox.tscn" id="4"]
+[ext_resource type="Material" uid="uid://dr2j5sf515mwb" path="res://Shaders/NokiaInvertFlash.tres" id="5"]
+[ext_resource type="Script" uid="uid://c5i5iku1jegvx" path="res://Actors/Enemies/EnemySprite.gd" id="6"]
+[ext_resource type="AudioStream" uid="uid://d3kn4st535ri2" path="res://Audio/SFX/DamageB.wav" id="7"]
+[ext_resource type="PackedScene" path="res://Actors/Reusables/Detection.tscn" id="8"]
+[ext_resource type="PackedScene" uid="uid://bf5ajritq5gy6" path="res://Actors/Items/Bomb.tscn" id="9"]
+[ext_resource type="PackedScene" uid="uid://ctk8f0080pyp6" path="res://Actors/Items/Coin.tscn" id="10"]
+[ext_resource type="PackedScene" path="res://Actors/Reusables/LootTable.tscn" id="11"]
+
+[sub_resource type="RectangleShape2D" id="1"]
+size = Vector2(10, 10)
+
+[sub_resource type="RectangleShape2D" id="2"]
+size = Vector2(8, 6)
+
+[sub_resource type="AtlasTexture" id="5"]
+atlas = ExtResource("3")
+region = Rect2(32, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="6"]
+atlas = ExtResource("3")
+region = Rect2(48, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="7"]
+atlas = ExtResource("3")
+region = Rect2(64, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="8"]
+atlas = ExtResource("3")
+region = Rect2(80, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="9"]
+atlas = ExtResource("3")
+region = Rect2(96, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="10"]
+atlas = ExtResource("3")
+region = Rect2(112, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="11"]
+atlas = ExtResource("3")
+region = Rect2(128, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="12"]
+atlas = ExtResource("3")
+region = Rect2(144, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="13"]
+atlas = ExtResource("3")
+region = Rect2(160, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="14"]
+atlas = ExtResource("3")
+region = Rect2(176, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="15"]
+atlas = ExtResource("3")
+region = Rect2(192, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="3"]
+atlas = ExtResource("3")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="4"]
+atlas = ExtResource("3")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="SpriteFrames" id="16"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("5")
+}, {
+"duration": 1.0,
+"texture": SubResource("6")
+}],
+"loop": true,
+"name": &"Attack",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("7")
+}, {
+"duration": 1.0,
+"texture": SubResource("8")
+}, {
+"duration": 1.0,
+"texture": SubResource("9")
+}, {
+"duration": 1.0,
+"texture": SubResource("10")
+}, {
+"duration": 1.0,
+"texture": SubResource("11")
+}, {
+"duration": 1.0,
+"texture": SubResource("12")
+}, {
+"duration": 1.0,
+"texture": SubResource("13")
+}, {
+"duration": 1.0,
+"texture": SubResource("14")
+}, {
+"duration": 1.0,
+"texture": SubResource("15")
+}],
+"loop": false,
+"name": &"Death",
+"speed": 12.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("3")
+}, {
+"duration": 1.0,
+"texture": SubResource("4")
+}],
+"loop": true,
+"name": &"Follow",
+"speed": 4.0
+}]
+
+[sub_resource type="RectangleShape2D" id="17"]
+size = Vector2(6, 6)
+
+[node name="Skull" type="CharacterBody2D" groups=["Enemy", "Skull"]]
+z_index = 1
+collision_layer = 2
+collision_mask = 6
+script = ExtResource("2")
+life = 3
+
+[node name="LootTable" parent="." instance=ExtResource("11")]
+items = Array[PackedScene]([ExtResource("10"), ExtResource("9")])
+chances = Array[float]([0.7, 0.3])
+
+[node name="CollisionShape3D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -3)
+shape = SubResource("1")
+
+[node name="Detection" parent="." instance=ExtResource("8")]
+
+[node name="Hurtbox" parent="." instance=ExtResource("4")]
+position = Vector2(0, -1)
+collision_layer = 128
+invincibility_duration = 0.0
+
+[node name="CollisionShape2D" parent="Hurtbox" index="0"]
+shape = SubResource("2")
+
+[node name="DamageSound" parent="Hurtbox" index="2"]
+stream = ExtResource("7")
+max_distance = 100.0
+attenuation = 0.403425
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+material = ExtResource("5")
+sprite_frames = SubResource("16")
+animation = &"Follow"
+offset = Vector2(0, -3)
+script = ExtResource("6")
+blink_time = 0.1
+
+[node name="BlinkTimer" type="Timer" parent="AnimatedSprite2D"]
+one_shot = true
+
+[node name="Hitbox" parent="." instance=ExtResource("1")]
+position = Vector2(0, -1)
+collision_layer = 64
+collision_mask = 16
+
+[node name="CollisionShape3D" parent="Hitbox" index="0"]
+shape = SubResource("17")
+
+[node name="MoveTimer" type="Timer" parent="."]
+
+[node name="FollowTimer" type="Timer" parent="."]
+wait_time = 2.5
+one_shot = true
+
+[node name="WaitTimer" type="Timer" parent="."]
+wait_time = 0.4
+one_shot = true
+
+[node name="ChargeTimer" type="Timer" parent="."]
+wait_time = 0.8
+one_shot = true
+
+[connection signal="tree_exiting" from="." to="." method="_on_Skull_tree_exiting"]
+[connection signal="body_entered" from="Detection" to="." method="_on_Detection_body_entered"]
+[connection signal="body_exited" from="Detection" to="." method="_on_Detection_body_exited"]
+[connection signal="incoming_damage" from="Hurtbox" to="." method="_on_Hurtbox_incoming_damage"]
+[connection signal="timeout" from="AnimatedSprite2D/BlinkTimer" to="AnimatedSprite2D" method="_on_BlinkTimer_timeout"]
+[connection signal="timeout" from="FollowTimer" to="." method="_on_FollowTimer_timeout"]
+[connection signal="timeout" from="WaitTimer" to="." method="_on_WaitTimer_timeout"]
+[connection signal="timeout" from="ChargeTimer" to="." method="_on_ChargeTimer_timeout"]
+
+[editable path="Hurtbox"]
+[editable path="Hitbox"]

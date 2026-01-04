@@ -1,0 +1,11 @@
+[gd_scene load_steps=2 format=3 uid="uid://dirpey2u3yj7p"]
+
+[ext_resource type="Script" uid="uid://xdk3fim216fv" path="res://Managers/AudioManager.gd" id="1"]
+
+[node name="AudioManager" type="Node"]
+process_mode = 3
+script = ExtResource("1")
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="."]
+
+[connection signal="finished" from="AudioStreamPlayer2D" to="." method="_on_AudioStreamPlayer_finished"]

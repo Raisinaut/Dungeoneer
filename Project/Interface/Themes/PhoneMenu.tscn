@@ -1,0 +1,85 @@
+[gd_scene load_steps=8 format=3 uid="uid://c3c0rsfxltsnq"]
+
+[ext_resource type="FontFile" path="res://Interface/Fonts/NokiaSmall.tres" id="1"]
+[ext_resource type="Theme" uid="uid://dfy77c1d8hg7k" path="res://Interface/Themes/PhoneMenu.tres" id="2"]
+[ext_resource type="Texture2D" uid="uid://1isuu8owagp6" path="res://Textures/Interface/ScrollGrabber.png" id="3"]
+[ext_resource type="LabelSettings" uid="uid://d2dsg4at8aotv" path="res://Interface/Themes/SmallLabel.tres" id="3_rqik5"]
+[ext_resource type="Script" uid="uid://cs2e8a51yrwp6" path="res://Interface/Themes/PhoneMenu.gd" id="4"]
+[ext_resource type="PackedScene" uid="uid://sdd17ktagk2r" path="res://Interface/Menu Option Lists/Main.tscn" id="5"]
+
+[sub_resource type="StyleBoxEmpty" id="1"]
+
+[node name="PhoneMenu" type="PanelContainer"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("4")
+
+[node name="ColorRect" type="ColorRect" parent="."]
+layout_mode = 2
+color = Color(0.796078, 0.945098, 0.858824, 1)
+
+[node name="VBoxContainer" type="VBoxContainer" parent="."]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="DateTime" type="Label" parent="VBoxContainer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.262745, 0.321569, 0.239216, 1)
+theme_override_fonts/font = ExtResource("1")
+text = "12:00"
+label_settings = ExtResource("3_rqik5")
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/separation = 0
+
+[node name="Spacer" type="Control" parent="VBoxContainer/HBoxContainer"]
+custom_minimum_size = Vector2(6, 0)
+layout_mode = 2
+
+[node name="ScrollContainer" type="ScrollContainer" parent="VBoxContainer/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme = ExtResource("2")
+follow_focus = true
+
+[node name="Options" parent="VBoxContainer/HBoxContainer/ScrollContainer" instance=ExtResource("5")]
+layout_mode = 2
+
+[node name="VSeparator" type="VSeparator" parent="VBoxContainer/HBoxContainer"]
+layout_mode = 2
+theme_override_constants/separation = 3
+theme_override_styles/separator = SubResource("1")
+
+[node name="ScrollBar" type="ColorRect" parent="VBoxContainer/HBoxContainer"]
+custom_minimum_size = Vector2(1, 0)
+layout_mode = 2
+color = Color(0.262745, 0.321569, 0.239216, 1)
+
+[node name="ScrollIndicator" type="TextureRect" parent="VBoxContainer/HBoxContainer/ScrollBar"]
+layout_mode = 0
+anchor_right = 3.0
+anchor_bottom = 0.233333
+texture = ExtResource("3")
+stretch_mode = 3
+
+[node name="VSeparator2" type="VSeparator" parent="VBoxContainer/HBoxContainer"]
+layout_mode = 2
+theme_override_constants/separation = 3
+theme_override_styles/separator = SubResource("1")
+
+[node name="ActionText" type="Label" parent="VBoxContainer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.262745, 0.321569, 0.239216, 1)
+theme_override_fonts/font = ExtResource("1")
+text = "Select"
+label_settings = ExtResource("3_rqik5")
+horizontal_alignment = 1

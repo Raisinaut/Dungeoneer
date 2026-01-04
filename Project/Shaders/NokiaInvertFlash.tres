@@ -1,0 +1,10 @@
+[gd_resource type="ShaderMaterial" load_steps=2 format=3 uid="uid://dr2j5sf515mwb"]
+
+[ext_resource type="Shader" uid="uid://dvwu8mwm41ghd" path="res://Shaders/1BitColorInvert.gdshader" id="1"]
+
+[resource]
+resource_local_to_scene = true
+shader = ExtResource("1")
+shader_parameter/light_color = Color(0.780392, 0.941176, 0.847059, 1)
+shader_parameter/dark_color = Color(0.262745, 0.321569, 0.239216, 1)
+shader_parameter/flash = false

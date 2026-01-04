@@ -1,0 +1,36 @@
+[gd_scene load_steps=4 format=3 uid="uid://sdd17ktagk2r"]
+
+[ext_resource type="Script" uid="uid://brc0ac7i3m3we" path="res://Interface/Menu Option Lists/OptionList.gd" id="1"]
+[ext_resource type="PackedScene" path="res://Interface/MenuButton.tscn" id="3"]
+
+[sub_resource type="GDScript" id="1"]
+script/source = "extends Button
+
+func _on_MenuButton_button_up():
+	activate()
+
+func activate():
+	get_tree().quit()
+"
+
+[node name="Options" type="VBoxContainer"]
+offset_right = 77.0
+offset_bottom = 40.0
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/separation = 0
+script = ExtResource("1")
+
+[node name="NewGame" parent="." instance=ExtResource("3")]
+layout_mode = 2
+text = "New game"
+scene_to_load = "Game"
+
+[node name="Leaderboard" parent="." instance=ExtResource("3")]
+layout_mode = 2
+text = "Leaderboard"
+
+[node name="Exit" parent="." instance=ExtResource("3")]
+layout_mode = 2
+text = "Exit"
+script = SubResource("1")

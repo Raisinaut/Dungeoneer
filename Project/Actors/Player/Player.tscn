@@ -1,0 +1,176 @@
+[gd_scene load_steps=23 format=3 uid="uid://bruaeidbq5yg3"]
+
+[ext_resource type="Script" uid="uid://bu4whajcsfybf" path="res://Actors/Player/Player.gd" id="1"]
+[ext_resource type="Texture2D" uid="uid://ccscprjavaqtc" path="res://Textures/player.png" id="2"]
+[ext_resource type="PackedScene" path="res://Actors/Camera.tscn" id="3"]
+[ext_resource type="Material" uid="uid://dr2j5sf515mwb" path="res://Shaders/NokiaInvertFlash.tres" id="4"]
+[ext_resource type="Script" uid="uid://bemu45xy67qjb" path="res://Actors/Player/Sprite.gd" id="5"]
+[ext_resource type="PackedScene" uid="uid://ctg6hq1see5sp" path="res://Actors/Reusables/Hurtbox.tscn" id="6"]
+[ext_resource type="AudioStream" uid="uid://uqymhh4cyx03" path="res://Audio/SFX/DamageA.wav" id="7"]
+[ext_resource type="PackedScene" uid="uid://dikhucyo336fq" path="res://Actors/Player/Knife.tscn" id="8"]
+[ext_resource type="Script" uid="uid://3mn0xc5geu4q" path="res://Actors/Player/PickupSFX.gd" id="9"]
+[ext_resource type="AudioStream" uid="uid://bbldjr7awy5w1" path="res://Audio/SFX/PickupBomb.wav" id="10"]
+[ext_resource type="AudioStream" uid="uid://bjukwkiann00q" path="res://Audio/SFX/PickupHealth.wav" id="11"]
+[ext_resource type="AudioStream" uid="uid://ncge1air0sef" path="res://Audio/SFX/PickupCoin.wav" id="12"]
+[ext_resource type="AudioStream" uid="uid://c7u258rx5fvj2" path="res://Audio/Music/DeathMusic.wav" id="13"]
+[ext_resource type="PackedScene" uid="uid://bf5ajritq5gy6" path="res://Actors/Items/Bomb.tscn" id="14"]
+[ext_resource type="AudioStream" uid="uid://d1cjyy1frfmil" path="res://Audio/SFX/DropItem.wav" id="15"]
+
+[sub_resource type="RectangleShape2D" id="1"]
+size = Vector2(4, 3)
+
+[sub_resource type="RectangleShape2D" id="2"]
+size = Vector2(4, 2)
+
+[sub_resource type="Animation" id="5"]
+resource_name = "Death"
+length = 0.6
+step = 0.05
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.15, 0.3, 0.45),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [8, 9, 10, 11]
+}
+
+[sub_resource type="Animation" id="3"]
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [0, 1]
+}
+
+[sub_resource type="Animation" id="4"]
+length = 0.4
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [7, 4, 5, 6]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_n45d6"]
+_data = {
+&"Death": SubResource("5"),
+&"Idle": SubResource("3"),
+&"Run": SubResource("4")
+}
+
+[sub_resource type="RectangleShape2D" id="6"]
+size = Vector2(4, 2)
+
+[node name="Player" type="CharacterBody2D" groups=["Player"]]
+z_index = 1
+collision_mask = 37
+script = ExtResource("1")
+move_speed = 24
+knife_scene = ExtResource("8")
+bomb_scene = ExtResource("14")
+
+[node name="Overlay" type="ColorRect" parent="."]
+visible = false
+offset_left = -68.0
+offset_top = -41.0
+offset_right = 68.0
+offset_bottom = 37.0
+color = Color(0.780392, 0.941176, 0.847059, 1)
+
+[node name="Camera2D" parent="." instance=ExtResource("3")]
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+material = ExtResource("4")
+texture = ExtResource("2")
+offset = Vector2(0, -4)
+hframes = 4
+vframes = 4
+script = ExtResource("5")
+
+[node name="Interval" type="Timer" parent="Sprite2D"]
+
+[node name="TotalDuration" type="Timer" parent="Sprite2D"]
+one_shot = true
+
+[node name="Hurtbox" parent="." instance=ExtResource("6")]
+position = Vector2(0, -1.5)
+collision_mask = 64
+Has_I_Frames = true
+
+[node name="CollisionShape2D" parent="Hurtbox" index="0"]
+shape = SubResource("1")
+
+[node name="DamageSound" parent="Hurtbox" index="2"]
+stream = ExtResource("7")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -1)
+shape = SubResource("2")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_n45d6")
+}
+autoplay = "Idle"
+
+[node name="MoveTimer" type="Timer" parent="."]
+one_shot = true
+
+[node name="AttackTimer" type="Timer" parent="."]
+one_shot = true
+
+[node name="BombTimer" type="Timer" parent="."]
+one_shot = true
+
+[node name="AttackPosition" type="Marker2D" parent="."]
+position = Vector2(0, -4)
+
+[node name="ItemPickup" type="Area2D" parent="."]
+position = Vector2(0, -1)
+collision_layer = 0
+collision_mask = 32
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ItemPickup"]
+shape = SubResource("6")
+
+[node name="PickupSFX" type="AudioStreamPlayer" parent="."]
+volume_db = -11.0
+script = ExtResource("9")
+health = ExtResource("11")
+bomb = ExtResource("10")
+coin = ExtResource("12")
+
+[node name="DropSFX" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("15")
+volume_db = -6.0
+
+[node name="DeathMusic" type="AudioStreamPlayer" parent="."]
+process_mode = 3
+stream = ExtResource("13")
+volume_db = -6.0
+
+[connection signal="timeout" from="Sprite2D/Interval" to="Sprite2D" method="_on_Interval_timeout"]
+[connection signal="timeout" from="Sprite2D/TotalDuration" to="Sprite2D" method="_on_TotalDuration_timeout"]
+[connection signal="incoming_damage" from="Hurtbox" to="." method="_on_Hurtbox_incoming_damage"]
+[connection signal="area_entered" from="ItemPickup" to="." method="_on_ItemPickup_area_entered"]
+
+[editable path="Hurtbox"]

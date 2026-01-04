@@ -1,0 +1,105 @@
+[gd_scene load_steps=9 format=2]
+
+[ext_resource path="res://Interface/Fonts/NokiaTiny.tres" type="FontFile" id=1]
+[ext_resource path="res://Interface/Title.gd" type="Script" id=2]
+[ext_resource path="res://Textures/Interface/TitleScreen.png" type="Texture2D" id=3]
+[ext_resource path="res://Textures/Interface/ButtonStart1.png" type="Texture2D" id=4]
+[ext_resource path="res://Textures/Interface/ButtonStart2.png" type="Texture2D" id=5]
+[ext_resource path="res://Textures/Interface/stairs.png" type="Texture2D" id=6]
+[ext_resource path="res://Textures/Interface/coin_icon.png" type="Texture2D" id=7]
+[ext_resource path="res://LevelTestEnvironment.tscn" type="PackedScene" id=8]
+
+[node name="Title" type="CanvasLayer"]
+script = ExtResource( 2 )
+level_scene = ExtResource( 8 )
+
+[node name="TextureRect" type="TextureRect" parent="."]
+offset_right = 40.0
+offset_bottom = 40.0
+texture = ExtResource( 3 )
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="Label" type="Label" parent="TextureRect"]
+offset_left = 41.0
+offset_top = 38.0
+offset_right = 57.0
+offset_bottom = 45.0
+theme_override_colors/font_color = Color( 0.262745, 0.321569, 0.239216, 1 )
+theme_override_fonts/font = ExtResource( 1 )
+text = "Best"
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="CenterContainer" type="CenterContainer" parent="TextureRect"]
+offset_left = 60.0
+offset_top = 41.0
+offset_right = 64.0
+offset_bottom = 48.0
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="CoinIcon" type="TextureRect" parent="TextureRect"]
+offset_left = 59.0
+offset_top = 42.0
+offset_right = 63.0
+offset_bottom = 47.0
+texture = ExtResource( 7 )
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="StairsIcon" type="TextureRect" parent="TextureRect"]
+offset_left = 59.0
+offset_top = 36.0
+offset_right = 64.0
+offset_bottom = 41.0
+texture = ExtResource( 6 )
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="BestLevel" type="Label" parent="TextureRect"]
+offset_left = 67.0
+offset_top = 35.0
+offset_right = 83.0
+offset_bottom = 42.0
+theme_override_colors/font_color = Color( 0.262745, 0.321569, 0.239216, 1 )
+theme_override_fonts/font = ExtResource( 1 )
+text = "0"
+align = 2
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="BestCoins" type="Label" parent="TextureRect"]
+offset_left = 67.0
+offset_top = 41.0
+offset_right = 83.0
+offset_bottom = 48.0
+theme_override_colors/font_color = Color( 0.262745, 0.321569, 0.239216, 1 )
+theme_override_fonts/font = ExtResource( 1 )
+text = "0"
+align = 2
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="StartButton" type="TextureButton" parent="TextureRect"]
+offset_left = 10.0
+offset_top = 36.0
+offset_right = 37.0
+offset_bottom = 47.0
+shortcut_in_tooltip = false
+texture_normal = ExtResource( 4 )
+texture_pressed = ExtResource( 5 )
+texture_hover = ExtResource( 5 )
+texture_focused = ExtResource( 5 )
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[connection signal="pressed" from="TextureRect/StartButton" to="." method="_on_StartButton_pressed"]

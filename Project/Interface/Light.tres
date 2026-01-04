@@ -1,0 +1,6 @@
+[gd_resource type="StyleBoxFlat" format=2]
+
+[resource]
+bg_color = Color( 0.262745, 0.321569, 0.239216, 1 )
+border_color = Color( 0.262745, 0.321569, 0.239216, 1 )
+corner_detail = 1

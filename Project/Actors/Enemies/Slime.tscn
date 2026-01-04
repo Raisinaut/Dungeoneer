@@ -1,0 +1,157 @@
+[gd_scene load_steps=24 format=3 uid="uid://cwdo7sxmoe8an"]
+
+[ext_resource type="PackedScene" path="res://Actors/Reusables/Detection.tscn" id="1"]
+[ext_resource type="Script" uid="uid://bwg4vka10rniq" path="res://Actors/Enemies/Slime.gd" id="2"]
+[ext_resource type="Script" uid="uid://c5i5iku1jegvx" path="res://Actors/Enemies/EnemySprite.gd" id="3"]
+[ext_resource type="Texture2D" uid="uid://8ci7ab7av2hm" path="res://Textures/slime.png" id="4"]
+[ext_resource type="Material" uid="uid://dr2j5sf515mwb" path="res://Shaders/NokiaInvertFlash.tres" id="5"]
+[ext_resource type="AudioStream" uid="uid://d3kn4st535ri2" path="res://Audio/SFX/DamageB.wav" id="6"]
+[ext_resource type="PackedScene" uid="uid://d4bkvtqo8iyfq" path="res://Actors/Reusables/Hitbox.tscn" id="7"]
+[ext_resource type="PackedScene" uid="uid://ctg6hq1see5sp" path="res://Actors/Reusables/Hurtbox.tscn" id="8"]
+[ext_resource type="PackedScene" path="res://Actors/Reusables/LootTable.tscn" id="9"]
+[ext_resource type="PackedScene" uid="uid://ctk8f0080pyp6" path="res://Actors/Items/Coin.tscn" id="10"]
+[ext_resource type="PackedScene" uid="uid://c6gxhy3jnhexp" path="res://Actors/Items/Health.tscn" id="11"]
+
+[sub_resource type="RectangleShape2D" id="1"]
+size = Vector2(10, 6)
+
+[sub_resource type="RectangleShape2D" id="2"]
+size = Vector2(8, 6)
+
+[sub_resource type="AtlasTexture" id="7"]
+atlas = ExtResource("4")
+region = Rect2(16, 32, 16, 16)
+
+[sub_resource type="AtlasTexture" id="8"]
+atlas = ExtResource("4")
+region = Rect2(32, 32, 16, 16)
+
+[sub_resource type="AtlasTexture" id="9"]
+atlas = ExtResource("4")
+region = Rect2(48, 32, 16, 16)
+
+[sub_resource type="AtlasTexture" id="10"]
+atlas = ExtResource("4")
+region = Rect2(64, 32, 16, 16)
+
+[sub_resource type="AtlasTexture" id="3"]
+atlas = ExtResource("4")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="4"]
+atlas = ExtResource("4")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="5"]
+atlas = ExtResource("4")
+region = Rect2(0, 16, 16, 16)
+
+[sub_resource type="AtlasTexture" id="6"]
+atlas = ExtResource("4")
+region = Rect2(16, 16, 16, 16)
+
+[sub_resource type="SpriteFrames" id="11"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("7")
+}, {
+"duration": 1.0,
+"texture": SubResource("8")
+}, {
+"duration": 1.0,
+"texture": SubResource("9")
+}, {
+"duration": 1.0,
+"texture": SubResource("10")
+}],
+"loop": false,
+"name": &"Death",
+"speed": 7.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("3")
+}, {
+"duration": 1.0,
+"texture": SubResource("4")
+}],
+"loop": true,
+"name": &"Idle",
+"speed": 1.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("5")
+}, {
+"duration": 1.0,
+"texture": SubResource("6")
+}],
+"loop": false,
+"name": &"Move",
+"speed": 4.0
+}]
+
+[sub_resource type="RectangleShape2D" id="12"]
+size = Vector2(6, 2)
+
+[node name="Slime" type="CharacterBody2D" groups=["Enemy", "Slime"]]
+z_index = 1
+collision_layer = 2
+collision_mask = 38
+script = ExtResource("2")
+life = 1
+
+[node name="LootTable" parent="." instance=ExtResource("9")]
+items = Array[PackedScene]([ExtResource("10"), ExtResource("11")])
+chances = Array[float]([0.5, 0.15])
+
+[node name="CollisionShape3D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -3)
+shape = SubResource("1")
+
+[node name="Detection" parent="." instance=ExtResource("1")]
+
+[node name="MoveTimer" type="Timer" parent="."]
+
+[node name="Hurtbox" parent="." instance=ExtResource("8")]
+position = Vector2(0, -3.5)
+collision_layer = 128
+invincibility_duration = 0.0
+
+[node name="CollisionShape2D" parent="Hurtbox" index="0"]
+position = Vector2(0, 0.5)
+shape = SubResource("2")
+
+[node name="DamageSound" parent="Hurtbox" index="2"]
+stream = ExtResource("6")
+max_distance = 100.0
+attenuation = 0.463414
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+material = ExtResource("5")
+sprite_frames = SubResource("11")
+animation = &"Move"
+offset = Vector2(0, -3)
+script = ExtResource("3")
+blink_time = 0.1
+
+[node name="BlinkTimer" type="Timer" parent="AnimatedSprite2D"]
+one_shot = true
+
+[node name="Hitbox" parent="." instance=ExtResource("7")]
+position = Vector2(0, -1)
+collision_layer = 64
+collision_mask = 16
+
+[node name="CollisionShape3D" parent="Hitbox" index="0"]
+shape = SubResource("12")
+
+[connection signal="tree_exiting" from="." to="." method="_on_Slime_tree_exiting"]
+[connection signal="body_entered" from="Detection" to="." method="_on_Detection_body_entered"]
+[connection signal="body_exited" from="Detection" to="." method="_on_Detection_body_exited"]
+[connection signal="incoming_damage" from="Hurtbox" to="." method="_on_Hurtbox_incoming_damage"]
+[connection signal="timeout" from="AnimatedSprite2D/BlinkTimer" to="AnimatedSprite2D" method="_on_BlinkTimer_timeout"]
+
+[editable path="Hurtbox"]
+[editable path="Hitbox"]

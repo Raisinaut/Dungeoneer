@@ -1,0 +1,17 @@
+res://default_bus_layout.tres
+res://default_env.tres
+res://Actors/Player/Player.gd
+res://Actors/Player/Player.tscn
+res://Shaders/1BitColorInvert.gdshader
+res://Actors/Items/Bomb.tscn
+res://Actors/Items/Bomb.gd
+res://Actors/Reusables/Hitbox.gd
+res://Actors/Spawner.gd
+res://Actors/Spawner.tscn
+res://Actors/Enemies/Skull.tscn
+res://Actors/Player/Knife.tscn
+res://Actors/Enemies/Slime.tscn
+res://Actors/Player/PlayerStats.gd
+res://Actors/Player/PlayerStats.tscn
+res://Interface/Interface.gd
+res://LevelTestEnvironment.tscn

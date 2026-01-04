@@ -1,0 +1,104 @@
+[gd_scene load_steps=15 format=3 uid="uid://c23hjpqyimv3o"]
+
+[ext_resource type="Texture2D" uid="uid://d0vs855o62bxj" path="res://Textures/chest.png" id="1"]
+[ext_resource type="Script" uid="uid://boykudxcp5xyt" path="res://Actors/Chest.gd" id="2"]
+[ext_resource type="PackedScene" path="res://Actors/Reusables/SpawnManager.tscn" id="3"]
+[ext_resource type="PackedScene" path="res://Actors/Items/Health.tscn" id="4"]
+[ext_resource type="PackedScene" path="res://Actors/Items/Bomb.tscn" id="5"]
+[ext_resource type="PackedScene" path="res://Actors/Reusables/SpawnLocation.tscn" id="6"]
+[ext_resource type="PackedScene" path="res://Actors/Items/Coin.tscn" id="7"]
+[ext_resource type="AudioStream" uid="uid://dsvvnvv06qhjh" path="res://Audio/SFX/ChestOpen.wav" id="8"]
+[ext_resource type="PackedScene" path="res://Actors/Reusables/LootTable.tscn" id="9"]
+
+[sub_resource type="AtlasTexture" id="1"]
+atlas = ExtResource("1")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="2"]
+atlas = ExtResource("1")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="SpriteFrames" id="3"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("1")
+}],
+"loop": true,
+"name": &"Default",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("2")
+}],
+"loop": true,
+"name": &"Open",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="4"]
+size = Vector2(8, 3)
+
+[sub_resource type="RectangleShape2D" id="5"]
+size = Vector2(10, 8)
+
+[node name="Chest" type="StaticBody2D" groups=["Chest"]]
+z_index = 1
+collision_layer = 4
+collision_mask = 0
+script = ExtResource("2")
+
+[node name="LootTable" parent="." instance=ExtResource("9")]
+items = Array[PackedScene]([ExtResource("7"), ExtResource("5"), ExtResource("4")])
+chances = Array[float]([0.55, 0.25, 0.1])
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("3")
+animation = &"Default"
+offset = Vector2(0, -4)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -1.5)
+shape = SubResource("4")
+
+[node name="Detection" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 3
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Detection"]
+position = Vector2(0, -3)
+shape = SubResource("5")
+
+[node name="SpawnManager" parent="." instance=ExtResource("3")]
+position = Vector2(0, -1)
+
+[node name="SpawnLocation" parent="SpawnManager" instance=ExtResource("6")]
+position = Vector2(-9, 0)
+
+[node name="SpawnLocation2" parent="SpawnManager" instance=ExtResource("6")]
+position = Vector2(-9, 6)
+
+[node name="SpawnLocation3" parent="SpawnManager" instance=ExtResource("6")]
+position = Vector2(-3, 6)
+
+[node name="SpawnLocation4" parent="SpawnManager" instance=ExtResource("6")]
+position = Vector2(3, 6)
+
+[node name="SpawnLocation5" parent="SpawnManager" instance=ExtResource("6")]
+position = Vector2(9, 6)
+
+[node name="SpawnLocation6" parent="SpawnManager" instance=ExtResource("6")]
+position = Vector2(9, 0)
+
+[node name="SpawnLocation7" parent="SpawnManager" instance=ExtResource("6")]
+position = Vector2(9, -6)
+
+[node name="SpawnLocation8" parent="SpawnManager" instance=ExtResource("6")]
+position = Vector2(-9, -6)
+
+[node name="OpenSound" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("8")
+volume_db = -9.0
+
+[connection signal="body_entered" from="Detection" to="." method="_on_Detection_body_entered"]

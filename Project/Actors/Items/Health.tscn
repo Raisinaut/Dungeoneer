@@ -1,0 +1,18 @@
+[gd_scene load_steps=4 format=3 uid="uid://c6gxhy3jnhexp"]
+
+[ext_resource type="PackedScene" path="res://Actors/Items/Item.tscn" id="1"]
+[ext_resource type="Texture2D" uid="uid://uqle6lihnww1" path="res://Textures/heart.png" id="2"]
+
+[sub_resource type="RectangleShape2D" id="2"]
+size = Vector2(5, 5)
+
+[node name="Health" instance=ExtResource("1")]
+type = "Health"
+
+[node name="CollisionShape2D" parent="." index="0"]
+position = Vector2(0.5, -2.5)
+shape = SubResource("2")
+
+[node name="Sprite2D" parent="." index="1"]
+texture = ExtResource("2")
+offset = Vector2(0.5, -2.5)

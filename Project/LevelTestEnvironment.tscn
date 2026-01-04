@@ -1,0 +1,32 @@
+[gd_scene load_steps=5 format=3 uid="uid://363mjg73jybo"]
+
+[ext_resource type="PackedScene" uid="uid://bruaeidbq5yg3" path="res://Actors/Player/Player.tscn" id="1"]
+[ext_resource type="PackedScene" uid="uid://kq2qk61udiyc" path="res://Levels/Level.tscn" id="2"]
+[ext_resource type="Script" uid="uid://bwwir0g7x04qp" path="res://LevelTestEnvironment.gd" id="4"]
+[ext_resource type="PackedScene" uid="uid://i1c8rbxav4s2" path="res://Interface/Interface.tscn" id="5"]
+
+[node name="LevelTestEnvironment" type="Node2D"]
+script = ExtResource("4")
+
+[node name="Interface" parent="." instance=ExtResource("5")]
+
+[node name="Level" parent="." node_paths=PackedStringArray("ysort") instance=ExtResource("2")]
+map_width = 32
+map_height = 22
+room_size_min = 4
+room_size_max = 4
+num_rooms = 12
+min_rooms = 6
+max_spawners = 1
+spawner_chance = 0.738
+spawner_ratio = 8
+spawner_enemy_ratio = 0.1
+chest_chance = 0.4
+path_length = 1.0
+ysort = NodePath("Entities")
+
+[node name="Entities" type="Node2D" parent="Level"]
+y_sort_enabled = true
+
+[node name="Player" parent="Level/Entities" instance=ExtResource("1")]
+position = Vector2(104, 16)

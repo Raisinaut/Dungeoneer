@@ -1,0 +1,21 @@
+[gd_scene load_steps=5 format=2]
+
+[ext_resource path="res://Actors/Player/Player.tscn" type="PackedScene" id=1]
+[ext_resource path="res://Actors/Chest.tscn" type="PackedScene" id=2]
+[ext_resource path="res://Actors/Spawner.tscn" type="PackedScene" id=3]
+[ext_resource path="res://Interface/Interface.tscn" type="PackedScene" id=9]
+
+[node name="Test Environment" type="Node2D"]
+
+[node name="Node2D" type="Node2D" parent="."]
+
+[node name="Player" parent="Node2D" instance=ExtResource( 1 )]
+position = Vector2( 135, 55 )
+
+[node name="Chest" parent="Node2D" instance=ExtResource( 2 )]
+position = Vector2( 124, 49 )
+
+[node name="Spawner" parent="Node2D" instance=ExtResource( 3 )]
+position = Vector2( 162, 49 )
+
+[node name="Interface" parent="." instance=ExtResource( 9 )]

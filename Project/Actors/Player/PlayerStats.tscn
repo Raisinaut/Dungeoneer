@@ -1,0 +1,9 @@
+[gd_scene load_steps=2 format=3 uid="uid://ulixrh77lhcm"]
+
+[ext_resource type="Script" uid="uid://bd62n5p07ncus" path="res://Actors/Player/PlayerStats.gd" id="1"]
+
+[node name="PlayerStats" type="Node"]
+script = ExtResource("1")
+starting_health = 5
+max_health = 5
+coin_value = 3

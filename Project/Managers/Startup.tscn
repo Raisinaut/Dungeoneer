@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://bmakhy5x47ccw"]
+
+[ext_resource type="Script" uid="uid://8tkj8s8qeky0" path="res://Managers/Startup.gd" id="1"]
+
+[node name="Startup" type="Node"]
+script = ExtResource("1")

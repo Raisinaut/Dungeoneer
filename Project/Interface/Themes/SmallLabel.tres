@@ -1,0 +1,8 @@
+[gd_resource type="LabelSettings" load_steps=2 format=3 uid="uid://d2dsg4at8aotv"]
+
+[ext_resource type="FontFile" uid="uid://bavb36w6wi8ot" path="res://Interface/Fonts/nokia_tiny.ttf" id="1_oh4c3"]
+
+[resource]
+font = ExtResource("1_oh4c3")
+font_size = 5
+font_color = Color(0.2627451, 0.32156864, 0.23921569, 1)
